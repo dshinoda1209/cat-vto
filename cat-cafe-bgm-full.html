@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐱 Cat Café BGM — 60 min</title>
+  <style>
+    :root { color-scheme: light; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f5ede0;
+      background-image:
+        radial-gradient(ellipse at 12% 88%, rgba(210,155,70,0.20) 0%, transparent 48%),
+        radial-gradient(ellipse at 88% 12%, rgba(185,130,55,0.13) 0%, transparent 48%);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wrapper { width: 100%; max-width: 500px; }
+
+    /* ── Card ───────────────────────────────────── */
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 36px 32px 28px;
+      box-shadow: 0 10px 52px rgba(155,105,35,0.14);
+    }
+
+    /* ── Cat scene ──────────────────────────────── */
+    .cat-scene {
+      text-align: center;
+      height: 92px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .cat-emoji {
+      font-size: 66px;
+      display: inline-block;
+      animation: catFloat 3.8s ease-in-out infinite;
+    }
+    .paw { position: absolute; font-size: 18px; opacity: 0; }
+    .paw-l { left: 66px; top: 14px; animation: pawAnim 4.2s 0.7s ease-in-out infinite; }
+    .paw-r { right: 66px; top: 40px; animation: pawAnim 4.2s 2.3s ease-in-out infinite; }
+    .note-l { position: absolute; left: 44px; bottom: 8px; font-size: 20px; opacity:0; animation: noteFloat 3s 0.3s ease-in-out infinite; }
+    .note-r { position: absolute; right: 44px; bottom: 16px; font-size: 16px; opacity:0; animation: noteFloat 3s 1.6s ease-in-out infinite; }
+
+    @keyframes catFloat {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      30%      { transform: translateY(-9px) rotate(-3deg); }
+      70%      { transform: translateY(-4px) rotate(2.5deg); }
+    }
+    @keyframes pawAnim {
+      0%,100% { opacity:0; transform: scale(0.5) rotate(-10deg); }
+      50%      { opacity:0.40; transform: scale(1) rotate(14deg); }
+    }
+    @keyframes noteFloat {
+      0%,100% { opacity:0; transform: translateY(0); }
+      50%      { opacity:0.55; transform: translateY(-14px); }
+    }
+
+    /* ── Title ──────────────────────────────────── */
+    h1 {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 300;
+      letter-spacing: 5px;
+      color: #2a1a06;
+      margin-bottom: 4px;
+    }
+    .sub {
+      text-align: center;
+      font-size: 11px;
+      color: #a07535;
+      letter-spacing: 1.5px;
+      margin-bottom: 22px;
+    }
+
+    /* ── Section badge ──────────────────────────── */
+    .section-badge {
+      text-align: center;
+      font-size: 12px;
+      color: #c08030;
+      letter-spacing: 1px;
+      min-height: 18px;
+      margin-bottom: 14px;
+      transition: opacity 0.5s;
+    }
+
+    /* ── Waveform ───────────────────────────────── */
+    .waveform {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 42px;
+      margin-bottom: 18px;
+    }
+    .wv-bar {
+      width: 5px;
+      height: 5px;
+      background: linear-gradient(180deg, #d4940c, #f0c84a);
+      border-radius: 3px;
+    }
+    .waveform.active .wv-bar { animation: waveBounce 0.78s ease-in-out infinite; }
+    .wv-bar:nth-child(1)  { animation-delay: 0.00s; }
+    .wv-bar:nth-child(2)  { animation-delay: 0.08s; }
+    .wv-bar:nth-child(3)  { animation-delay: 0.16s; }
+    .wv-bar:nth-child(4)  { animation-delay: 0.24s; }
+    .wv-bar:nth-child(5)  { animation-delay: 0.32s; }
+    .wv-bar:nth-child(6)  { animation-delay: 0.40s; }
+    .wv-bar:nth-child(7)  { animation-delay: 0.48s; }
+    .wv-bar:nth-child(8)  { animation-delay: 0.40s; }
+    .wv-bar:nth-child(9)  { animation-delay: 0.32s; }
+    .wv-bar:nth-child(10) { animation-delay: 0.16s; }
+    .wv-bar:nth-child(11) { animation-delay: 0.08s; }
+    @keyframes waveBounce {
+      0%,100% { height: 5px; }
+      50%      { height: 38px; }
+    }
+
+    /* ── Controls ───────────────────────────────── */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .btn-play {
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #e89a1a, #b86a08);
+      border: none; cursor: pointer;
+      font-size: 22px; color: #fff;
+      box-shadow: 0 5px 22px rgba(218,135,18,0.42);
+      transition: transform 0.14s, box-shadow 0.14s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .btn-play:hover { transform: scale(1.07); box-shadow: 0 7px 30px rgba(218,135,18,0.55); }
+    .btn-play:active { transform: scale(0.96); }
+    .btn-stop {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: none;
+      border: 2px solid #d0b888;
+      cursor: pointer; font-size: 16px; color: #a08045;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.14s;
+    }
+    .btn-stop:hover { border-color: #b07025; color: #b07025; background: #fdf5e8; }
+
+    /* ── Total progress ─────────────────────────── */
+    .progress-section { margin-bottom: 6px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #b09060;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 4px;
+      background: #eedfc8;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 3px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #e89a1a, #f5cc50);
+      width: 0;
+      border-radius: 2px;
+      transition: width 0.5s linear;
+    }
+
+    /* ── Loop indicators ────────────────────────── */
+    .loop-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+    .loop-label { font-size: 11px; color: #b09060; }
+    .loop-dots { display: flex; gap: 6px; }
+    .loop-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #e8ddd0;
+      transition: background 0.4s;
+    }
+    .loop-dot.done  { background: #e89a1a; }
+    .loop-dot.active { background: #f5c040; box-shadow: 0 0 6px rgba(240,180,30,0.5); }
+
+    /* ── Volume ─────────────────────────────────── */
+    .vol-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #c0a070;
+    }
+    .vol-row input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 3px;
+      background: #eedfc8;
+      border-radius: 2px;
+      outline: none;
+    }
+    .vol-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #e89a1a;
+      cursor: pointer;
+    }
+
+    /* ── Info chips ─────────────────────────────── */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .chip {
+      background: #f7f0e6;
+      border: 1px solid #ddd0b4;
+      border-radius: 20px;
+      padding: 4px 13px;
+      font-size: 11px;
+      color: #8a6838;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #c0a870;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="card">
+    <div class="cat-scene">
+      <span class="paw paw-l">🐾</span>
+      <span class="note-l">♩</span>
+      <span class="cat-emoji">🐱</span>
+      <span class="note-r">♪</span>
+      <span class="paw paw-r">🐾</span>
+    </div>
+
+    <h1>CAT CAFÉ BGM</h1>
+    <p class="sub">ねこボランティア × チームアクティビティ用</p>
+
+    <p class="section-badge" id="sectionBadge">▶ 再生ボタンを押してスタート</p>
+
+    <div class="waveform" id="waveform">
+      <div class="wv-bar"></div><div class="wv-bar"></div>
+      <div class="wv-bar"></div><div class="wv-bar"></div>
+      <div class="wv-bar"></div><div class="wv-bar"></div>
+      <div class="wv-bar"></div><div class="wv-bar"></div>
+      <div class="wv-bar"></div><div class="wv-bar"></div>
+      <div class="wv-bar"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-stop" id="stopBtn" onclick="stopMusic()" title="停止">■</button>
+      <button class="btn-play" id="playBtn" onclick="togglePlay()">▶</button>
+      <button class="btn-stop" style="font-size:12px; letter-spacing:-1px;" id="skipBtn" onclick="skipSection()" title="次のセクションへ">⏭</button>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-label">
+        <span id="elapsed">0:00</span>
+        <span id="totalDisp">60:00</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="loop-row">
+      <span class="loop-label">ループ</span>
+      <div class="loop-dots">
+        <div class="loop-dot" id="dot0"></div>
+        <div class="loop-dot" id="dot1"></div>
+        <div class="loop-dot" id="dot2"></div>
+        <div class="loop-dot" id="dot3"></div>
+      </div>
+      <span class="loop-label" id="loopCount">1 / 4</span>
+    </div>
+
+    <div class="vol-row">
+      <span>🔈</span>
+      <input type="range" id="vol" min="0" max="100" value="72" oninput="setVol(this.value)">
+      <span>🔊</span>
+    </div>
+
+    <div class="chips">
+      <span class="chip">🎵 Café Jazz / Bossa Nova</span>
+      <span class="chip">♩ 88 BPM</span>
+      <span class="chip">🐾 ねこテーマ</span>
+      <span class="chip">⏱ 15 min × 4 = 60 min</span>
+    </div>
+  </div>
+  <p class="footer">ブラウザを閉じると停止します</p>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  Cat Café BGM  —  Full 60-minute version
+//  Structure : 15-minute loop × 4  (330 bars per loop)
+//  Style     : Bossa Nova × Café Jazz  |  Key: F major
+//  BPM       : 88
+// ═══════════════════════════════════════════════════════════════
+
+const BPM       = 88;
+const BEAT      = 60 / BPM;          // ≈ 0.6818 s
+const BAR       = BEAT * 4;          // ≈ 2.7273 s
+const LOOP_BARS = 330;               // one 15-min loop (330 × 2.727 ≈ 900 s)
+const TOTAL_LOOPS = 4;               // 4 × 15 min = 60 min
+const TOTAL_BARS  = LOOP_BARS * TOTAL_LOOPS;
+const LOOK_AHEAD  = 2.8;             // schedule this many seconds ahead
+
+// MIDI → Hz
+const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+
+// ── Chord voicings (MIDI) ──────────────────────────────────────
+const VOICINGS = {
+  Fmaj7:  [53, 57, 60, 64],   // F3 A3 C4 E4
+  Am7:    [57, 60, 64, 67],   // A3 C4 E4 G4
+  Dm7:    [50, 53, 57, 60],   // D3 F3 A3 C4
+  G7:     [55, 59, 62, 65],   // G3 B3 D4 F4
+  Bbmaj7: [58, 62, 65, 69],   // Bb3 D4 F4 A4
+  Gm7:    [55, 58, 62, 65],   // G3 Bb3 D4 F4
+  C7:     [60, 64, 67, 70],   // C4 E4 G4 Bb4
+  Em7:    [52, 55, 59, 62],   // E3 G3 B3 D4
+};
+
+// Bass root MIDI (2nd-3rd octave range)
+const BASS_ROOT = {
+  Fmaj7: 41, Am7: 45, Dm7: 50, G7: 43,
+  Bbmaj7: 46, Gm7: 43, C7: 48, Em7: 52,
+};
+
+// ── Chord progressions (8-bar cycles, chord per bar) ──────────
+const PROGS = {
+  A: ['Fmaj7','Fmaj7','Am7','Am7','Dm7','Dm7','G7','G7'],
+  B: ['Dm7','Dm7','Bbmaj7','Bbmaj7','Gm7','Gm7','C7','C7'],
+  C: ['Fmaj7','Fmaj7','Dm7','Dm7','Bbmaj7','Bbmaj7','C7','C7'],
+};
+
+// ── 15-min loop structure ──────────────────────────────────────
+// Total = 330 bars
+const STRUCTURE = [
+  { start:0,   end:8,   arr:'intro',  prog:'A', mel:false, label:'🌅 イントロ'            },
+  { start:8,   end:72,  arr:'full',   prog:'A', mel:true,  label:'☕ カフェタイム A'      },
+  { start:72,  end:120, arr:'full',   prog:'B', mel:true,  label:'☕ カフェタイム B'      },
+  { start:120, end:136, arr:'break',  prog:'A', mel:false, label:'🐱 インタールード'      },
+  { start:136, end:200, arr:'full',   prog:'A', mel:true,  label:'☕ カフェタイム A2'     },
+  { start:200, end:248, arr:'full',   prog:'C', mel:true,  label:'✨ カフェタイム C'      },
+  { start:248, end:264, arr:'break',  prog:'B', mel:false, label:'🌙 インタールード'      },
+  { start:264, end:320, arr:'full',   prog:'B', mel:true,  label:'☕ カフェタイム B2'     },
+  { start:320, end:330, arr:'outro',  prog:'A', mel:false, label:'🌸 アウトロ'           },
+];
+
+function getSec(loopBar) {
+  return STRUCTURE.find(s => loopBar >= s.start && loopBar < s.end) || STRUCTURE[0];
+}
+function getChord(loopBar) {
+  const sec = getSec(loopBar);
+  const prog = PROGS[sec.prog];
+  const barInSec = loopBar - sec.start;
+  return prog[barInSec % 8];
+}
+function getMasterVol(loopBar) {
+  if (loopBar < 8)        return 0.15 + 0.85 * (loopBar / 8);
+  if (loopBar >= 320)     return 1.0 - 0.95 * ((loopBar - 320) / 10);
+  return 1.0;
+}
+
+// ── F-pentatonic melody phrases ────────────────────────────────
+// Notes: F4=65 G4=67 A4=69 C5=72 D5=74 F5=77 G5=79 A5=81
+const PHRASES = [
+  // 0. Playful ascending (cat pawing upward) — 8 beats
+  [
+    {b:0.0, m:65, d:0.5}, {b:0.5, m:67, d:0.5},
+    {b:1.0, m:69, d:1.0}, {b:2.5, m:72, d:0.5},
+    {b:3.0, m:74, d:1.5}, {b:5.0, m:72, d:0.5},
+    {b:5.5, m:69, d:0.5}, {b:6.0, m:67, d:2.0},
+  ],
+  // 1. Cat jump — big leap then graceful landing
+  [
+    {b:0.0, m:69, d:0.5}, {b:0.5, m:72, d:0.5},
+    {b:1.0, m:77, d:1.2},
+    {b:2.5, m:74, d:0.5}, {b:3.0, m:72, d:0.5},
+    {b:3.5, m:69, d:0.5}, {b:4.0, m:67, d:1.0},
+    {b:5.5, m:65, d:2.5},
+  ],
+  // 2. Smooth descending (cat stretching)
+  [
+    {b:0.0, m:77, d:1.0}, {b:1.5, m:74, d:0.5},
+    {b:2.0, m:72, d:1.0}, {b:3.5, m:69, d:0.5},
+    {b:4.0, m:67, d:0.5}, {b:4.5, m:65, d:0.5},
+    {b:5.0, m:64, d:1.5}, {b:7.0, m:65, d:1.0},
+  ],
+  // 3. Minimal / sparse (cat napping)
+  [
+    {b:0.0, m:69, d:2.0},
+    {b:2.5, m:72, d:1.5},
+    {b:4.5, m:74, d:1.5},
+    {b:6.5, m:72, d:1.5},
+  ],
+  // 4. Meow-like motif (short bouncy)
+  [
+    {b:0.00, m:72, d:0.25}, {b:0.25, m:74, d:0.25}, {b:0.5, m:72, d:0.5},
+    {b:1.50, m:69, d:0.25}, {b:1.75, m:72, d:0.25}, {b:2.0, m:69, d:0.5},
+    {b:3.00, m:67, d:0.5},  {b:3.5,  m:65, d:0.5},
+    {b:4.50, m:69, d:2.0},  {b:7.0,  m:72, d:1.0},
+  ],
+  // 5. Flowing (long tones, contemplative)
+  [
+    {b:0.0, m:65, d:1.5},
+    {b:2.0, m:69, d:1.0},
+    {b:3.5, m:72, d:2.0},
+    {b:6.0, m:74, d:1.0},
+    {b:7.5, m:72, d:0.5},
+  ],
+];
+
+// ── Audio state ────────────────────────────────────────────────
+let ctx = null, master = null, verb = null;
+let playing = false, paused = false;
+let totalBarIdx = 0;    // absolute bar (0 → TOTAL_BARS)
+let nextBarTime  = 0;   // ctx.currentTime of next bar
+let schedTimer   = null;
+let uiTimer      = null;
+let playStartCtxTime = 0;  // ctx.currentTime when we started (for elapsed display)
+let pauseOffset  = 0;  // accumulated paused time
+
+// ── Init audio ─────────────────────────────────────────────────
+function initCtx() {
+  if (ctx) return;
+  ctx    = new (window.AudioContext || window.webkitAudioContext)();
+  master = ctx.createGain();
+  master.gain.value = 0.72;
+
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -16; comp.knee.value = 8;
+  comp.ratio.value = 4;       comp.attack.value = 0.006;
+  comp.release.value = 0.28;
+  master.connect(comp);
+  comp.connect(ctx.destination);
+
+  verb = buildReverb();
+  verb.connect(master);
+}
+
+function buildReverb() {
+  const conv = ctx.createConvolver();
+  const sr   = ctx.sampleRate;
+  const len  = Math.floor(sr * 1.7);
+  const buf  = ctx.createBuffer(2, len, sr);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < len; i++)
+      d[i] = (Math.random()*2-1) * Math.exp(-i/sr * 2.7) * 0.52;
+  }
+  conv.buffer = buf;
+  return conv;
+}
+
+// ── Synth primitives ───────────────────────────────────────────
+
+function piano(midi, t, dur, vol, velMul = 1) {
+  const f   = hz(midi);
+  const o1  = ctx.createOscillator();
+  const o2  = ctx.createOscillator();
+  const g   = ctx.createGain();
+  const rg  = ctx.createGain();
+  const g2  = ctx.createGain();
+
+  o1.type = 'triangle'; o1.frequency.value = f;
+  o2.type = 'sine';     o2.frequency.value = f * 2.002;
+  g2.gain.value = 0.27;
+
+  o1.connect(g); o2.connect(g2); g2.connect(g);
+  rg.gain.value = 0.19;
+  g.connect(master); g.connect(rg); rg.connect(verb);
+
+  const v   = vol * velMul;
+  const end = t + Math.max(dur * 0.88, 0.05);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(v, t + 0.014);
+  g.gain.setValueAtTime(v * 0.52, t + 0.055);
+  g.gain.exponentialRampToValueAtTime(0.0001, end);
+
+  o1.start(t); o1.stop(end + 0.18);
+  o2.start(t); o2.stop(end + 0.18);
+}
+
+function bass(midi, t, dur, vol) {
+  const f  = hz(midi);
+  const o  = ctx.createOscillator();
+  const g  = ctx.createGain();
+  const lp = ctx.createBiquadFilter();
+
+  o.type = 'sine'; o.frequency.value = f;
+  lp.type = 'lowpass'; lp.frequency.value = 390; lp.Q.value = 0.8;
+
+  o.connect(lp); lp.connect(g); g.connect(master);
+
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.018);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.78);
+
+  o.start(t); o.stop(t + dur + 0.10);
+}
+
+function hihat(t, vol, open = false) {
+  const sz  = Math.floor(ctx.sampleRate * 0.12);
+  const buf = ctx.createBuffer(1, sz, ctx.sampleRate);
+  const d   = buf.getChannelData(0);
+  for (let i = 0; i < sz; i++) d[i] = Math.random()*2-1;
+
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const hp  = ctx.createBiquadFilter();
+  hp.type = 'highpass'; hp.frequency.value = 7600;
+  const g   = ctx.createGain();
+  const dc  = open ? 0.17 : 0.045;
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dc);
+
+  src.connect(hp); hp.connect(g); g.connect(master);
+  src.start(t); src.stop(t + dc + 0.04);
+}
+
+function kick(t, vol) {
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(108, t);
+  o.frequency.exponentialRampToValueAtTime(44, t + 0.12);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.27);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t + 0.34);
+}
+
+function catBell(t, vol = 1.0) {
+  // 🔔 Cat bell jingle — high sine trio (E6 G6 C7)
+  [88, 91, 96].forEach((m, i) => {
+    const f  = hz(m);
+    const o  = ctx.createOscillator();
+    const g  = ctx.createGain();
+    const rg = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    const ts = t + i * 0.10;
+    g.gain.setValueAtTime(0, ts);
+    g.gain.linearRampToValueAtTime(0.048 * vol, ts + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, ts + 2.4);
+    rg.gain.value = 0.52;
+    o.connect(g); g.connect(master); g.connect(rg); rg.connect(verb);
+    o.start(ts); o.stop(ts + 2.7);
+  });
+}
+
+// ── Pattern schedulers ─────────────────────────────────────────
+
+function drumBar(t, vol) {
+  kick(t,             0.12 * vol);
+  kick(t + BEAT*2,    0.08 * vol);
+  for (let i = 0; i < 8; i++) {
+    const open = (i === 1 || i === 4 || i === 6);
+    hihat(t + i*(BEAT/2), (open ? 0.048 : 0.026) * vol, open);
+  }
+}
+
+function bassBar(chord, t, vol) {
+  const r = BASS_ROOT[chord];
+  if (!r) return;
+  bass(r,     t,             BEAT*0.85, 0.17 * vol);
+  bass(r + 7, t + BEAT*1.5,  BEAT*0.65, 0.12 * vol);
+  bass(r,     t + BEAT*2.5,  BEAT*0.70, 0.12 * vol);
+  bass(r + 5, t + BEAT*3.5,  BEAT*0.50, 0.09 * vol);
+}
+
+function chordBar(chord, t, vol) {
+  const v = VOICINGS[chord];
+  if (!v) return;
+  // Light arpeggiation
+  v.forEach((m, i) => piano(m, t + i*0.018, BAR * 0.55, 0.082 * vol));
+}
+
+function melodyPhrase(phrase, t, vol) {
+  phrase.forEach(n => piano(n.m, t + n.b*BEAT, n.d*BEAT, 0.090 * vol));
+}
+
+// ── Per-bar scheduler ──────────────────────────────────────────
+let lastSection = '';
+let lastMelPhrase = -1;
+
+function scheduleBar(loopBar, t) {
+  const sec   = getSec(loopBar);
+  const chord = getChord(loopBar);
+  const mv    = getMasterVol(loopBar);
+  const arr   = sec.arr;
+
+  // Chord — always (except deep-silent)
+  chordBar(chord, t, mv);
+
+  // Bass & drums
+  if (arr !== 'intro' && arr !== 'outro') {
+    bassBar(chord, t, mv);
+  }
+  if (arr === 'full') {
+    drumBar(t, mv);
+  }
+  // Softer drums in break (brush feel — very quiet)
+  if (arr === 'break') {
+    bassBar(chord, t, mv * 0.6);
+    // light hi-hats only
+    for (let i = 0; i < 8; i++) {
+      const open = (i === 2 || i === 6);
+      hihat(t + i*(BEAT/2), (open ? 0.030 : 0.015) * mv, open);
+    }
+  }
+
+  // Melody — triggered every 8 bars in full sections, at even positions
+  if (arr === 'full' && sec.mel) {
+    const barInSec = loopBar - sec.start;
+    if (barInSec % 8 === 0) {
+      const phraseIdx = Math.floor(barInSec / 8) % PHRASES.length;
+      melodyPhrase(PHRASES[phraseIdx], t, mv);
+      lastMelPhrase = phraseIdx;
+    }
+  }
+
+  // Cat bells at structural points
+  const barInSec8 = loopBar % 8;
+  if (barInSec8 === 0) {
+    const bellVol = (arr === 'intro' || arr === 'outro') ? 0.9 : 0.55;
+    catBell(t, bellVol * mv);
+  }
+  // Extra cat bell at section transitions
+  if (loopBar === sec.start && loopBar > 0) {
+    catBell(t + BAR * 0.5, 0.7 * mv);
+  }
+}
+
+// ── Look-ahead scheduler ───────────────────────────────────────
+function runScheduler() {
+  if (!playing || !ctx) return;
+  while (nextBarTime < ctx.currentTime + LOOK_AHEAD && totalBarIdx < TOTAL_BARS) {
+    const loopBar = totalBarIdx % LOOP_BARS;
+    scheduleBar(loopBar, nextBarTime);
+    nextBarTime  += BAR;
+    totalBarIdx++;
+  }
+  if (totalBarIdx >= TOTAL_BARS) {
+    const remainMs = (nextBarTime - ctx.currentTime) * 1000 + 800;
+    setTimeout(autoEnd, remainMs);
+  }
+}
+
+// ── UI helpers ─────────────────────────────────────────────────
+function updateUI() {
+  if (!ctx || !playing) return;
+
+  const elapsed  = (ctx.currentTime - playStartCtxTime) - pauseOffset;
+  const totalSec = LOOP_BARS * BAR * TOTAL_LOOPS;
+  const pct      = Math.min(elapsed / totalSec * 100, 100);
+
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  const m = Math.floor(elapsed / 60);
+  const s = Math.floor(elapsed % 60);
+  document.getElementById('elapsed').textContent =
+    `${m}:${String(s).padStart(2,'0')}`;
+
+  // Loop dots
+  const loopNum  = Math.min(Math.floor(totalBarIdx / LOOP_BARS), TOTAL_LOOPS - 1);
+  const loopFrac = (totalBarIdx % LOOP_BARS) / LOOP_BARS;
+  for (let i = 0; i < 4; i++) {
+    const dot = document.getElementById('dot' + i);
+    dot.className = 'loop-dot' +
+      (i < loopNum ? ' done' : i === loopNum ? ' active' : '');
+  }
+  document.getElementById('loopCount').textContent =
+    `${loopNum + 1} / ${TOTAL_LOOPS}`;
+
+  // Section label
+  const loopBar = totalBarIdx % LOOP_BARS;
+  const sec     = getSec(loopBar);
+  if (sec.label !== lastSection) {
+    document.getElementById('sectionBadge').textContent = sec.label;
+    lastSection = sec.label;
+  }
+}
+
+// ── Controls ───────────────────────────────────────────────────
+function togglePlay() {
+  initCtx();
+  if (ctx.state === 'suspended') {
+    ctx.resume().then(() => {
+      playing = true; paused = false;
+      document.getElementById('playBtn').textContent = '⏸';
+      document.getElementById('waveform').classList.add('active');
+      document.getElementById('sectionBadge').textContent =
+        getSec(totalBarIdx % LOOP_BARS).label;
+    });
+    return;
+  }
+  if (playing) {
+    // Pause
+    ctx.suspend().then(() => {
+      playing = false; paused = true;
+      document.getElementById('playBtn').textContent = '▶';
+      document.getElementById('waveform').classList.remove('active');
+      document.getElementById('sectionBadge').textContent = '⏸ 一時停止中';
+    });
+  } else {
+    // Start fresh
+    startMusic();
+  }
+}
+
+function startMusic() {
+  totalBarIdx  = 0;
+  nextBarTime  = ctx.currentTime + 0.08;
+  playStartCtxTime = ctx.currentTime;
+  pauseOffset  = 0;
+  playing = true; paused = false;
+  lastSection  = '';
+
+  document.getElementById('playBtn').textContent = '⏸';
+  document.getElementById('waveform').classList.add('active');
+
+  runScheduler();
+  schedTimer = setInterval(runScheduler, 250);
+  uiTimer    = setInterval(updateUI, 500);
+}
+
+function stopMusic() {
+  playing = false; paused = false;
+  clearInterval(schedTimer);
+  clearInterval(uiTimer);
+  if (ctx) {
+    ctx.close().then(() => { ctx = null; });
+  }
+  document.getElementById('playBtn').textContent = '▶';
+  document.getElementById('waveform').classList.remove('active');
+  document.getElementById('progressFill').style.width = '0';
+  document.getElementById('elapsed').textContent = '0:00';
+  document.getElementById('sectionBadge').textContent = '▶ 再生ボタンを押してスタート';
+  document.getElementById('loopCount').textContent = '1 / 4';
+  for (let i = 0; i < 4; i++)
+    document.getElementById('dot' + i).className = 'loop-dot';
+  totalBarIdx = 0;
+}
+
+function skipSection() {
+  if (!playing || !ctx) return;
+  const loopBar    = totalBarIdx % LOOP_BARS;
+  const sec        = getSec(loopBar);
+  const barsLeft   = sec.end - loopBar;
+  totalBarIdx     += barsLeft;
+  nextBarTime     += barsLeft * BAR;
+}
+
+function autoEnd() {
+  playing = false;
+  clearInterval(schedTimer);
+  clearInterval(uiTimer);
+  document.getElementById('playBtn').textContent = '▶';
+  document.getElementById('waveform').classList.remove('active');
+  document.getElementById('sectionBadge').textContent = '✅ 再生終了（60分）';
+  document.getElementById('progressFill').style.width = '100%';
+  for (let i = 0; i < 4; i++)
+    document.getElementById('dot' + i).className = 'loop-dot done';
+}
+
+function setVol(v) { if (master) master.gain.value = v / 100; }
+</script>
+</body>
+</html>
